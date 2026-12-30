@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="내 문서">
+<title>내 문서</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Gothic:wght@400;700&family=Nanum+Myeongjo:wght@400;700&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="bar">
+  <div class="row">
+    <button id="docs">문서 목록</button>
+    <input id="title" aria-label="문서 제목" autocomplete="off">
+    <span id="state" role="status"></span>
+    <button id="open">열기</button>
+    <button id="save">HWPX 저장</button>
+    <button id="pdf" class="main">PDF 만들기</button>
+  </div>
+  <div class="row tools">
+    <button id="undo" aria-label="실행 취소">↶</button><button id="redo" aria-label="다시 실행">↷</button><i></i>
+    <select id="font" aria-label="글꼴"></select>
+    <select id="size" aria-label="글자 크기"></select><i></i>
+    <button data-cmd="bold" aria-label="굵게"><b>가</b></button><button data-cmd="italic" aria-label="기울임"><em>가</em></button><button data-cmd="underline" aria-label="밑줄"><u>가</u></button><button data-cmd="strikeThrough" aria-label="취소선"><s>가</s></button>
+    <label class="color">글자색<input type="color" id="color" value="#000000"></label><i></i>
+    <button data-cmd="justifyLeft">왼쪽</button><button data-cmd="justifyCenter">가운데</button><button data-cmd="justifyRight">오른쪽</button><button data-cmd="justifyFull">양쪽</button><i></i>
+    <button id="table">표 넣기</button>
+  </div>
+  <div class="row tools" id="cellbar" hidden>
+    <strong>표</strong>
+    <button data-t="rowAdd">아래에 줄 추가</button><button data-t="colAdd">오른쪽에 칸 추가</button><button data-t="rowDel">줄 지우기</button><button data-t="colDel">칸 지우기</button><i></i>
+    <button data-t="wider">칸 넓게</button><button data-t="narrower">칸 좁게</button>
+    <label class="color">칸 배경<input type="color" id="cellbg" value="#ffffff"></label><i></i>
+    <button data-t="tableDel">표 지우기</button>
+  </div>
+</header>
+<main><article id="page" contenteditable="true" spellcheck="false" aria-label="문서 본문"></article></main>
+<footer id="count"></footer>
+<dialog id="tdlg"><form method="dialog"><h2>표 넣기</h2>
+  <label>줄 수<input id="trows" type="number" inputmode="numeric" min="1" max="100" value="3"></label>
+  <label>칸 수<input id="tcols" type="number" inputmode="numeric" min="1" max="20" value="3"></label>
+  <div class="end"><button value="">취소</button><button value="ok" class="main">넣기</button></div></form></dialog>
+<dialog id="ddlg"><h2>문서 목록</h2><ul id="list"></ul><div class="end"><button id="dclose">닫기</button><button id="new" class="main">새 문서</button></div></dialog>
+<dialog id="mdlg"><p id="msg"></p><div class="end"><button id="mno">취소</button><button id="mok" class="main">확인</button></div></dialog>
+<input type="file" id="file" hidden>
+<script src="hwpx.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

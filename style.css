@@ -1,0 +1,48 @@
+:root{--ink:#1d2433;--line:#d5d9e2;--desk:#e9ecf1;--key:#1f5fbf}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;height:100dvh;background:var(--desk);color:var(--ink);font:15px/1.4 -apple-system,"Apple SD Gothic Neo",sans-serif}
+[hidden]{display:none!important}
+#bar{background:#fff;border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 6px) max(10px,env(safe-area-inset-right)) 6px max(10px,env(safe-area-inset-left))}
+.row{display:flex;align-items:center;gap:6px;padding:3px 0}
+.tools{flex-wrap:wrap}
+.row i{width:1px;height:24px;background:var(--line);margin:0 4px}
+button,select,input,.color{font:inherit;color:inherit}
+button,select,.color{min-height:40px;min-width:40px;padding:0 10px;border:1px solid transparent;border-radius:8px;background:#f2f4f8;white-space:nowrap;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+button:active{background:#dfe5ef}
+button.on{background:#dbe7fb;border-color:var(--key)}
+button.main{background:var(--key);color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--key);outline-offset:1px}
+select{border-color:var(--line);background:#fff}
+.color{display:inline-flex;align-items:center;gap:6px}
+.color input{width:28px;height:28px;padding:0;border:0;background:none}
+#title{flex:1;min-width:60px;min-height:40px;border:1px solid transparent;border-radius:8px;padding:0 8px;font-size:17px;font-weight:600;background:none}
+#title:focus{border-color:var(--line)}
+#state{color:#5b6577;font-size:13px;white-space:nowrap}
+main{flex:1;overflow:auto;padding:20px 0 45vh;-webkit-overflow-scrolling:touch}
+#page{width:210mm;max-width:100%;min-height:297mm;margin:0 auto;padding:20mm;background:#fff;color:#000;box-shadow:0 1px 5px #0003;outline:0;font-family:"함초롬바탕","Nanum Myeongjo",AppleMyungjo,serif;font-size:10pt;line-height:1.6;text-align:justify;word-break:keep-all;overflow-wrap:anywhere;white-space:pre-wrap}
+#page p,#page div{margin:0}
+#page table{border-collapse:collapse;table-layout:fixed;margin:0;max-width:100%}
+#page td{border:.12mm solid #000;padding:.5mm 1.8mm;vertical-align:middle}
+#count{padding:5px 14px calc(5px + env(safe-area-inset-bottom));font-size:13px;color:#5b6577;background:#fff;border-top:1px solid var(--line)}
+dialog{border:0;border-radius:14px;padding:20px;width:min(440px,92vw);color:inherit;box-shadow:0 12px 40px #0004}
+dialog::backdrop{background:#0005}
+dialog h2{margin:0 0 12px;font-size:18px}
+dialog label{display:flex;justify-content:space-between;align-items:center;margin:8px 0}
+dialog input{width:110px;min-height:42px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font-size:16px}
+#msg{margin:0;white-space:pre-line}
+.end{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+#list{list-style:none;margin:0;padding:0;max-height:50vh;overflow:auto}
+#list li{display:flex;gap:6px;margin:6px 0}
+#list .go{flex:1;min-width:0;text-align:left;padding:8px 12px;overflow:hidden;text-overflow:ellipsis}
+#list small{display:block;color:#5b6577}
+@media (max-width:640px){#page{padding:8mm}#state{display:none}}
+@page{size:A4;margin:20mm}
+@media print{
+  html,body{height:auto;display:block;background:#fff}
+  #bar,#count,dialog{display:none!important}
+  main{overflow:visible;padding:0}
+  #page{width:auto;max-width:none;min-height:0;padding:0;box-shadow:none}
+  #page tr{break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
